@@ -109,8 +109,9 @@ void main() {
       totalLevels: levelRepo.totalLevels,
     );
 
-    // Leave only (7, 7) and (0, 0) empty so after placing the dot at (7, 7),
-    // the remaining two 2x2 squares have nowhere to fit.
+    // Leave isolated corner 1x1 holes at (0,0), (0,7), (7,0), and (7,7) so
+    // placing the dot at (7,7) neither completes row 7 nor col 7, and leaves
+    // only single-cell holes where neither 2x2 square can fit.
     final deadEndAfterOneMove = LevelConfig(
       number: 1,
       title: 'Tight Squeeze',
@@ -124,7 +125,7 @@ void main() {
       initialCells: <GridPosition, BoardCell>{
         for (var r = 0; r < 8; r++)
           for (var c = 0; c < 8; c++)
-            if (!((r == 7 && c == 7) || (r == 0 && c == 0)))
+            if (!((r == 0 || r == 7) && (c == 0 || c == 7)))
               GridPosition(r, c): const FilledCell(colorId: BlockColorId.blue),
       },
     );
